@@ -508,6 +508,7 @@ def permanent_job_dir(job_id: str) -> str:
 
 def permanent_meta_path(job_id: str) -> str:
     clean_id = safe_name(job_id, "job")
+    os.makedirs(PERMANENT_DIR, exist_ok=True)
     return os.path.join(PERMANENT_DIR, f"meta_{clean_id}.json")
 
 
@@ -545,6 +546,7 @@ def save_permanent_job_if_needed(job_snapshot: dict):
     if not jid:
         return
 
+    os.makedirs(PERMANENT_DIR, exist_ok=True)
     p_dir = permanent_job_dir(jid)
     if not is_safe_path(PERMANENT_DIR, p_dir):
         return
