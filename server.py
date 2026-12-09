@@ -49,7 +49,7 @@ CLEANUP_INTERVAL_SECONDS = 60
 ADMIN_KEY = os.environ.get("CHEK_ADMIN_KEY", "")
 ADMIN_TELEGRAM_URL = os.environ.get("CHEK_ADMIN_TELEGRAM", "https://t.me/chinchek55")
 KEY_SERVER_VERIFY_URL = os.environ.get(
-    "KEY_SERVER_VERIFY_URL", "https://get-key-all-chek.fly.dev/api/keys/verify"
+    "KEY_SERVER_VERIFY_URL", "https://get-key-all-chek.onrender.com"
 ).strip()
 WEB_SIGN_TARGET_NAME = (
     os.environ.get("WEB_SIGN_TARGET_NAME", "CHEK Website").strip() or "CHEK Website"
