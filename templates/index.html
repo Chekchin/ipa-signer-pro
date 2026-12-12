@@ -36,9 +36,9 @@
         theme: {
           extend: {
             colors: {
-              pureblack: "#000000",
-              blackcard: "#171717",
-              blackpanel: "#0a0a0a",
+              pureblack: "#05070b",
+              blackcard: "#171c27",
+              blackpanel: "#0f131c",
             },
             fontFamily: {
               sans: ["Kantumruy Pro", "Inter", "sans-serif"],
@@ -49,6 +49,70 @@
       };
     </script>
     <style>
+      /* ផ្ទៃខាងក្រោយដូច CHEK STORE៖ ងងឹត + ភាគល្អិតពណ៌លឿងអណ្តែតឡើង */
+      html,
+      body {
+        background: #05070b;
+      }
+      .border-neutral-800,
+      .border-neutral-700 {
+        border-color: #313a4c !important;
+      }
+      .bg-particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: rgba(250, 204, 21, 0.9);
+        border-radius: 50%;
+        box-shadow: 0 0 10px rgba(250, 204, 21, 1);
+        animation: floatUp 7s infinite linear;
+      }
+      @keyframes floatUp {
+        0% {
+          transform: translateY(105vh) scale(0.6);
+          opacity: 0;
+        }
+        50% {
+          opacity: 0.9;
+        }
+        100% {
+          transform: translateY(-10vh) scale(1.2);
+          opacity: 0;
+        }
+      }
+      .particle:nth-child(1) {
+        left: 10%;
+        animation-duration: 6s;
+      }
+      .particle:nth-child(2) {
+        left: 30%;
+        animation-duration: 8s;
+      }
+      .particle:nth-child(3) {
+        left: 50%;
+        animation-duration: 5s;
+      }
+      main,
+      footer {
+        position: relative;
+        z-index: 10;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .particle {
+          animation: none;
+          opacity: 0;
+        }
+      }
       button,
       label,
       input,
@@ -66,8 +130,13 @@
     </style>
   </head>
   <body
-    class="bg-pureblack text-neutral-100 font-sans min-h-screen flex flex-col justify-between selection:bg-white/25 selection:text-white"
+    class="bg-pureblack text-neutral-100 font-sans min-h-screen flex flex-col justify-between relative selection:bg-white/25 selection:text-white"
   >
+    <div class="bg-particles" aria-hidden="true">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
     <!-- HEADER -->
     <header
       id="main-header"
@@ -118,7 +187,7 @@
 
     <!-- MAIN CONTENT AREA -->
     <main
-      class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col items-center justify-center bg-pureblack"
+      class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col items-center justify-center"
     >
       <!-- DEDICATED CLEAN INSTALL CARD (SHARE LINK VIEW) -->
       <div
@@ -158,6 +227,7 @@
             <i class="fa-solid fa-download"></i>
             <span data-translate="installBtn">Install App</span>
           </a>
+          <p id="shared-expiry" class="hidden text-[11px] text-neutral-400"></p>
         </div>
       </div>
 
@@ -528,7 +598,13 @@
                   <button
                     type="button"
                     id="toggle-file-sharing-btn"
-                    onclick="toggleOptionSwitch('enable-file-sharing-checkbox', 'toggle-file-sharing-track', 'toggle-file-sharing-thumb')"
+                    onclick="
+                      toggleOptionSwitch(
+                        'enable-file-sharing-checkbox',
+                        'toggle-file-sharing-track',
+                        'toggle-file-sharing-thumb',
+                      )
+                    "
                     class="w-full flex items-center justify-between gap-2 bg-blackcard hover:bg-neutral-900 border border-neutral-800 px-3 py-2.5 rounded-xl text-left transition-all"
                   >
                     <span
@@ -556,7 +632,13 @@
                   <button
                     type="button"
                     id="toggle-device-limit-btn"
-                    onclick="toggleOptionSwitch('remove-device-limit-checkbox', 'toggle-device-limit-track', 'toggle-device-limit-thumb')"
+                    onclick="
+                      toggleOptionSwitch(
+                        'remove-device-limit-checkbox',
+                        'toggle-device-limit-track',
+                        'toggle-device-limit-thumb',
+                      )
+                    "
                     class="w-full flex items-center justify-between gap-2 bg-blackcard hover:bg-neutral-900 border border-neutral-800 px-3 py-2.5 rounded-xl text-left transition-all"
                   >
                     <span
@@ -719,7 +801,7 @@
                   type="button"
                   id="clear-all-btn"
                   onclick="clearAllSignedData()"
-                  class="w-full bg-blackpanel hover:bg-neutral-800 text-white font-bold py-2 px-4 rounded-xl border border-neutral-700 transition-all text-xs"
+                  class="hidden w-full bg-blackpanel hover:bg-neutral-800 text-white font-bold py-2 px-4 rounded-xl border border-neutral-700 transition-all text-xs"
                 >
                   លុបហ្វាល & លីងទាំងអស់
                 </button>
@@ -750,16 +832,6 @@
                       <span data-translate="installBtn">Install App</span>
                     </a>
 
-                    <a
-                      id="download-signed-ipa"
-                      href="#"
-                      download
-                      class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-neutral-200 hover:bg-white text-black font-bold text-xs transition-colors shadow-md"
-                    >
-                      <i class="fa-solid fa-file-arrow-down"></i>
-                      <span data-translate="downloadBtn">Download</span>
-                    </a>
-
                     <button
                       type="button"
                       id="copy-link-btn"
@@ -772,6 +844,10 @@
                       >
                     </button>
                   </div>
+                  <p id="expiry-note" class="text-[11px] text-neutral-400 pt-1">
+                    ⏱ Link និងហ្វាលនេះនឹងត្រូវលុបស្វ័យប្រវត្តិក្នុងរយៈពេល 1 ម៉ោង។
+                    ចុច «Copy Link» ដើម្បីចែកឱ្យអ្នកដទៃដំឡើង។
+                  </p>
                 </div>
               </div>
             </div>
@@ -1009,6 +1085,7 @@
 
       let lastGeneratedJobId = "";
       let lastGeneratedFilename = "";
+      const MAX_IPA_MB = {{ max_ipa_mb|default(800)|int }};
       let currentSigningJobId = "";
       let activePollTimer = null;
       let activeSignAbort = null;
@@ -1140,14 +1217,13 @@
       }
 
       function copySignedLink() {
-        if (!lastGeneratedJobId && !lastGeneratedFilename) {
+        if (!lastGeneratedJobId) {
           alert("សូម Sign IPA ជាមុនសិន!");
           return;
         }
         const origin = getCurrentOrigin(false);
-        const shareUrl = lastGeneratedJobId
-          ? origin + "/?job_id=" + encodeURIComponent(lastGeneratedJobId)
-          : origin + "/output/" + encodeURIComponent(lastGeneratedFilename);
+        const shareUrl =
+          origin + "/?job_id=" + encodeURIComponent(lastGeneratedJobId);
 
         if (navigator.clipboard && window.isSecureContext) {
           navigator.clipboard
@@ -1286,7 +1362,28 @@
           )
             .then((res) => res.json())
             .then((data) => {
+              if (!data || data.status !== "success") {
+                const btn = document.getElementById("shared-install-btn");
+                if (btn) btn.classList.add("hidden");
+                const exp = document.getElementById("shared-expiry");
+                if (exp) {
+                  exp.textContent =
+                    "Link នេះផុតកំណត់ ឬត្រូវបានលុបហើយ។ សូមសុំ Link ថ្មី។";
+                  exp.classList.remove("hidden");
+                }
+                return;
+              }
               if (data && data.status === "success") {
+                if (typeof data.expires_in === "number") {
+                  const exp = document.getElementById("shared-expiry");
+                  if (exp) {
+                    exp.textContent =
+                      "⏱ Link នេះនៅសល់ប្រហែល " +
+                      Math.max(1, Math.ceil(data.expires_in / 60)) +
+                      " នាទី";
+                    exp.classList.remove("hidden");
+                  }
+                }
                 const appTitle =
                   data.title ||
                   data.app_name ||
@@ -1335,6 +1432,14 @@
             !document.getElementById("preset-ipa-select").value
           ) {
             alert("សូមជ្រើសរើស App ស្រាប់!");
+            return;
+          }
+
+          if (
+            currentSource === "upload" &&
+            ipaInput.files[0].size > MAX_IPA_MB * 1024 * 1024
+          ) {
+            alert("IPA ធំពេក! អតិបរមា " + MAX_IPA_MB + " MB។");
             return;
           }
 
@@ -1403,7 +1508,12 @@
               } catch (err) {
                 setSignButtonBusy(false);
                 statusLabel.textContent = "ស្ថានភាព៖ បរាជ័យ";
-                alert(cleanZsignError(rawText || "Server error"));
+                const looksHtml = (rawText || "").trim().startsWith("<");
+                alert(
+                  looksHtml
+                    ? "Server បដិសេធ Request (ហ្វាលអាចធំពេក ឬបណ្តាញមានបញ្ហា) សូមសាកម្តងទៀត។"
+                    : cleanZsignError(rawText || "Server error"),
+                );
                 return;
               }
 
@@ -1509,22 +1619,17 @@
 
                       const doneJobId = prog.job_id || activeJobId;
                       lastGeneratedJobId = doneJobId;
-                      lastGeneratedFilename = prog.filename || "";
+                      lastGeneratedFilename = "";
+                      const expNote = document.getElementById("expiry-note");
+                      if (expNote) {
+                        expNote.classList.toggle(
+                          "hidden",
+                          prog.retention_mode === "permanent",
+                        );
+                      }
 
                       const origin = getCurrentOrigin(false);
                       const manifestOrigin = getCurrentOrigin(true);
-
-                      const downloadUrl =
-                        origin +
-                        "/output/" +
-                        encodeURIComponent(prog.filename || "");
-                      const dlBtn = document.getElementById(
-                        "download-signed-ipa",
-                      );
-                      dlBtn.href = downloadUrl;
-                      if (prog.filename) {
-                        dlBtn.setAttribute("download", prog.filename);
-                      }
 
                       const manifestUrl =
                         manifestOrigin +
@@ -1549,14 +1654,29 @@
         });
       }
 
+      // ប៊ូតុងលុបទាំងអស់ សម្រាប់ Admin ប៉ុណ្ណោះ (បើកទំព័រជាមួយ #admin)
+      function syncAdminUi() {
+        const clearBtn = document.getElementById("clear-all-btn");
+        if (clearBtn) {
+          clearBtn.classList.toggle("hidden", location.hash !== "#admin");
+        }
+      }
+      syncAdminUi();
+      window.addEventListener("hashchange", syncAdminUi);
+
       async function clearAllSignedData() {
+        const adminKey = prompt("បញ្ចូល Admin Key ដើម្បីលុបទិន្នន័យទាំងអស់៖");
+        if (!adminKey) return;
         const ok = confirm(
-          "តើលោកបងពិតជាចង់លុបហ្វាល IPA និង Link ដែលបាន Sign រួចទាំងអស់មែនទេ?",
+          "តើពិតជាចង់លុបហ្វាល IPA និង Link ទាំងអស់ (រួមទាំង Link រក្សារហូត) មែនទេ?",
         );
         if (!ok) return;
 
         try {
-          const res = await fetch("/clear-all", { method: "POST" });
+          const res = await fetch("/clear-all", {
+            method: "POST",
+            headers: { "X-Admin-Key": adminKey },
+          });
           const data = await res.json();
           if (data.status === "success") {
             alert(data.message);
